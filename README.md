@@ -34,7 +34,6 @@
 - [REST API](#-rest-api)
 - [Project structure](#-project-structure)
 - [Demo walkthrough](#-demo-walkthrough)
-- [Original application attribution](#original-application-attribution)
 
 ---
 
@@ -42,11 +41,9 @@
 
 Hospitals that depend on registers and disconnected files run into duplicate data entry, records that are hard to find, appointment clashes and billing delays. **MediCore HMS** puts these activities in one system. Each authorised user can record, retrieve and update hospital information according to their role.
 
-The upstream project's original report covers the Initialization and Planning phases. Refer to the [upstream repository](https://github.com/Krsh-hub/hospital-management-system) for those original project materials.
-
 ## Project provenance and DevOps scope
 
-This repository is an adaptation for a DevOps CAT1 assessment. The pre-existing MediCore HMS application and project materials are based on the upstream [hospital-management-system repository](https://github.com/Krsh-hub/hospital-management-system). This assessment does not claim authorship of that original application; its MIT license and copyright notice are retained in [`LICENSE`](LICENSE).
+This repository is an adaptation for a DevOps CAT1 assessment. It uses a pre-existing MediCore HMS application, which is not claimed as original work for this assessment; its MIT license and copyright notice are retained in [`LICENSE`](LICENSE).
 
 The DevOps work added for this assessment includes the non-root container image in [`app/Dockerfile`](app/Dockerfile), build-context exclusions in [`app/.dockerignore`](app/.dockerignore), and the deployment verification script in [`scripts/verify-docker-deployment.sh`](scripts/verify-docker-deployment.sh). Linux administration and local Docker networking were also exercised and verified. Kubernetes implementation and the final exam report are still in progress.
 
@@ -260,10 +257,7 @@ sessions    (token, user_id → users, created_at)
 4. **Patient**: see your own appointments, records, bills and notifications. Opening another patient's URL (`#/patients/2`) is denied.
 5. **Admin**: dashboard KPIs, Reports with CSV export, and Staff & Doctors (add a doctor, deactivate an account).
 
-## Original application attribution
-
-The original application's contributor information is maintained in the [upstream repository](https://github.com/Krsh-hub/hospital-management-system), and its copyright notice is preserved in [`LICENSE`](LICENSE). The DevOps assessment work in this repository is separate from the original HMS application implementation.
-
 ## 📄 License
 
 Released under the [MIT License](LICENSE).
+
