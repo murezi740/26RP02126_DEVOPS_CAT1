@@ -1,0 +1,99 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: medicore-config
+data:
+  PORT: "3000"
+  NODE_ENV: "production"
+  HMS_DB: "/data/hms.db"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: medicore-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medicore-hms
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: medicore-hms
+  template:
+    metadata:
+      labels:
+        app: medicore-hms
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+      containers:
+        - name: medicore-hms
+          image: medicore-hms:exam
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: medicore-config
+          volumeMounts:
+            - name: app-data
+              mountPath: /data
+          startupProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+      volumes:
+        - name: app-data
+          persistentVolumeClaim:
+            claimName: medicore-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medicore-hms
+spec:
+  type: ClusterIP
+  selector:
+    app: medicore-hms
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
