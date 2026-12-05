@@ -25,6 +25,7 @@
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [Quick start](#-quick-start)
+- [Containerized run](#containerized-run)
 - [Demo accounts](#-demo-accounts)
 - [Role permissions](#-role-permissions)
 - [Requirement traceability](#-requirement-traceability)
@@ -100,6 +101,22 @@ On the first run, the database (`app/data/hms.db`) is created automatically and 
 **Windows shortcut:** double-click `start.bat` to install, start and open the browser. Double-click `reset-demo-data.bat` to regenerate the data.
 
 > 💡 The demo data is generated relative to the current date. Run `npm run reset` on the day of a demo so that "today's appointments" are filled in.
+
+## Containerized run
+
+Build and run the application locally with Docker. The named volume keeps the SQLite database outside the disposable container, and the published port is bound to loopback only.
+
+```bash
+docker build -t medicore-hms:exam ./app
+docker volume create medicore-hms-data
+docker run -d --name medicore-hms \
+  -p 127.0.0.1:3000:3000 \
+  --mount source=medicore-hms-data,target=/data \
+  medicore-hms:exam
+./scripts/verify-docker-deployment.sh
+```
+
+The verification script checks that the container is running as a non-root user and that the landing page returns HTTP 200. To remove the container while retaining its database volume, run `docker stop medicore-hms` and `docker rm medicore-hms`; do not remove `medicore-hms-data` unless you intend to delete its database.
 
 ## 🔑 Demo accounts
 
