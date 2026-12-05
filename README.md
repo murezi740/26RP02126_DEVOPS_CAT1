@@ -260,3 +260,4 @@ sessions    (token, user_id → users, created_at)
 ## 📄 License
 
 Released under the [MIT License](LICENSE).
+
